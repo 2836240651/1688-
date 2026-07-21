@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local runtime data — never commit cookies / queues / logs
+exports/cookies/
+exports/rpa_queue/
+!exports/cookies/.gitkeep
+!exports/rpa_queue/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

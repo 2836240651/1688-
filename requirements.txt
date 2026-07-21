@@ -1,0 +1,2 @@
+# Optional. Core flow uses stdlib + system Chrome CDP.
+playwright>=1.40.0

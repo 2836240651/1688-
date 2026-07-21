@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1688 货源采集台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <h1>1688 货源采集台</h1>
+        <p class="subtitle">本机 Cookie 直连 · 输出 RPA 队列 · 不依赖第三方店铺授权</p>
+      </div>
+      <div class="badge" id="healthBadge">检测中…</div>
+    </header>
+
+    <section class="card warn">
+      <strong>Cookie 已本地保存：</strong>有历史账号时在下拉框选择即可采集，<strong>不必每次重新登录</strong>。
+      仅 Cookie 失效或换账号时再点「打开浏览器登录」。
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. 环境</h2>
+
+        <label for="cookieSession">已保存 1688 账号</label>
+        <div class="cookie-session-row">
+          <select id="cookieSession">
+            <option value="">加载中…</option>
+          </select>
+          <button type="button" class="btn" id="btnUseCookie">使用选中账号</button>
+          <button type="button" class="btn ghost" id="btnSaveCookie">保存当前 Cookie</button>
+        </div>
+        <p class="hint" id="cookieSessionHint">首次使用请登录；之后直接选账号即可。</p>
+
+        <div class="login-row">
+          <button type="button" class="btn" id="btnLogin1688">新账号 / 重新登录</button>
+          <button type="button" class="btn" id="btnLoginConfirm">我已完成登录</button>
+          <span class="login-status" id="loginStatus">未选择账号</span>
+        </div>
+        <p class="hint"><strong>新登录步骤：</strong>① 若本机已有未带调试口的 Chrome，请先全部关闭 → ② 点「新账号 / 重新登录」（由本工具启动带调试口的 Chrome）→ ③ 完成登录后点「我已完成登录」。调试口已就绪后，同一 Chrome 会话内可保持打开；登录确认会探测商品页是否真的可访问。</p>
+
+        <label for="cookie1688">1688 Cookie（可自动填充，也可手填）</label>
+        <textarea id="cookie1688" rows="4" placeholder="F12 → Network → detail.1688.com 请求的 Cookie"></textarea>
+
+        <input type="hidden" id="source" value="direct1688" />
+
+        <label for="platform">RPA 目标平台</label>
+        <select id="platform">
+          <option value="">未指定</option>
+          <option value="tiktok">TikTok</option>
+          <option value="shopee">Shopee</option>
+          <option value="temu">TEMU</option>
+          <option value="lazada">Lazada</option>
+        </select>
+      </section>
+
+      <section class="card">
+        <h2>2. 链接</h2>
+        <label for="urls">1688 商品链接（每行一个）</label>
+        <textarea id="urls" rows="8" placeholder="https://detail.1688.com/offer/735580842917.html">https://detail.1688.com/offer/735580842917.html</textarea>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="btnFetch">预览产品信息</button>
+          <button type="button" class="btn warn" id="btnFetchHeaded">浏览器采集（过验证码）</button>
+          <button type="button" class="btn" id="btnCaptchaConfirm">我已完成验证码</button>
+          <button type="button" class="btn" id="btnPipeline">加入 RPA 队列</button>
+          <button type="button" class="btn ghost" id="btnQueue">刷新队列</button>
+        </div>
+        <p class="hint">滑块验证：会打开<strong>带调试口的 Chrome</strong>。日常 Chrome 已在运行时，自动改用独立调试窗口（可注入已保存 Cookie，不必先关日常 Chrome）。过验证后点「我已完成验证码」会复用该标签读页面。</p>
+        <label class="check">
+          <input type="checkbox" id="replace" /> 同 offerId 已存在则覆盖
+        </label>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="result-head">
+        <h2>3. 结果</h2>
+        <span class="status" id="statusText">等待操作</span>
+      </div>
+      <div id="preview" class="preview empty">暂无数据</div>
+      <pre id="rawJson" class="raw hidden"></pre>
+    </section>
+
+    <footer class="footer">
+      队列文件：<code id="queuePath">—</code> · 本地服务 <code>http://127.0.0.1:8765</code>
+    </footer>
+  </div>
+  <script src="/app.js?v=23"></script>
+</body>
+</html>
